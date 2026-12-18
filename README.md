@@ -8,6 +8,18 @@ STEAM Grade 11 (Oxford, Harvard, Stanford, Cambridge, MIT) and Physics Grade 12 
 - **Rekap tugas**: every student's empty tasks and marks below 80 (or below KKM 75), filter per class, copy a ready-to-send chat message.
 - **Insight siswa**: click any student for report mark vs record, trend, attendance, strongest tasks, weakest category and the to-do list.
 
+## Live data from EduNav
+
+Set these environment variables in Vercel (Settings → Environment Variables), then redeploy:
+
+| Name | Value |
+|---|---|
+| `EDUNAV_USERNAME` | EduNav username of the teacher |
+| `EDUNAV_PASSWORD` | EduNav password of the teacher |
+| `EDUNAV_COURSES` | optional, comma-separated course ids; empty = find the Grade 11 and 12 courses automatically |
+
+When they are set, `/api/data` signs in to EduNav, reads Course 360 and the gradebook of each course, and keeps the result for 5 minutes. The **Perbarui** button forces a fresh read. If EduNav cannot be reached, the encrypted snapshot below is shown instead.
+
 ## Security
 
 - The password lives only in the Vercel environment variable `APP_PASSWORD`.

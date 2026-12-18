@@ -7,5 +7,10 @@
     "dev": "node scripts/dev.mjs",
     "encrypt": "node scripts/encrypt.mjs raw/data.json"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "linkedom": "^0.18.0"
+  }
 }

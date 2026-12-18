@@ -1,0 +1,11 @@
+{
+  "name": "aftareportkit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Course 360-style student insights and missing-work recap for Grade 11 STEAM and Grade 12 Physics (EduNav snapshot), password protected.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "encrypt": "node scripts/encrypt.mjs raw/data.json"
+  },
+  "engines": { "node": ">=20" }
+}

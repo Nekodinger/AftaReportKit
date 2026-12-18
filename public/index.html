@@ -165,6 +165,42 @@ tr.row:hover td{background:#faf9ff;cursor:pointer}
 .muted{color:var(--ink3);font-size:12px}
 .sec{margin:22px 0 10px;font-size:13px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.4px}
 @media print{.topbar,.nav,.tbar .search,.noprint{display:none!important}body{background:#fff}.card{box-shadow:none}}
+
+/* v2: charts & presentation */
+.g2b{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media(max-width:1000px){.g2b{grid-template-columns:1fr}}
+.cv{position:relative;height:280px}.cv.sm{height:260px}.cv.tall{height:340px}
+.card h3 .more{margin-left:auto;font-size:13px;font-weight:500;color:var(--brand);text-decoration:none}
+.tabs{display:flex;gap:2px;margin:12px 0 14px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs a{padding:10px 14px;text-decoration:none;color:var(--ink2);font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs a.on{color:var(--brand);border-color:var(--brand)}
+a.todo{text-decoration:none}
+.tile .v small,.kpi .v small{font-size:16px;color:var(--ink3);font-weight:600}
+.phead{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.phead .sp{flex:1}
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.sm{padding:3px 10px;font-size:12px;margin-left:auto}
+.hero.student{background:linear-gradient(135deg,#f3efff,#eef6ff)}
+.av.big{width:84px;height:84px;font-size:28px;background:var(--brand);color:#fff;box-shadow:0 0 0 4px #fff}
+.kpis{margin-top:16px}
+.kpi{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.kpi .ring{width:74px;height:74px;flex:0 0 74px}
+.kpi .l{font-size:13px;color:var(--ink2)}.kpi .v{font-size:32px;font-weight:800;line-height:1.1}.kpi .s{font-size:12px;color:var(--ink3)}
+.chipsx{display:flex;flex-wrap:wrap;gap:8px}
+.tk{border-radius:10px;padding:6px 10px;font-size:13px;border:1px solid var(--line);background:#fff}
+.tk b{margin-left:4px}
+.tk.low{background:var(--amberSoft);border-color:#f9dcb1;color:#8a4e05}.tk.below{background:var(--redSoft);border-color:#f6c6c1;color:#a3302a}.tk.miss{background:#eceef3;border-color:#d8dce6;color:#2b3142}
+.rc .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.rc .nm{text-decoration:none}
+.good{background:var(--greenSoft);color:#17734a;border-radius:10px;padding:12px;font-weight:600}
+.loading{padding:60px;text-align:center;color:var(--ink2)}
+.snap{display:inline-flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#ffffff80;display:inline-block}.dot.on{background:#4ade80;box-shadow:0 0 0 3px #4ade8040}
+.refresh{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:9px;padding:6px 10px;font-size:13px}
+.refresh.spin{opacity:.6}
+body.present main{max-width:1180px}
+@media(max-width:640px){.kpi .v{font-size:26px}.kpi .ring{width:58px;height:58px;flex-basis:58px}.cv{height:240px}.cv.tall{height:300px}.av.big{width:60px;height:60px;font-size:20px}}
+@media print{.phead,.tabs{display:none!important}.cv{height:240px}}
 </style>
 </head>
 <body>
@@ -173,7 +209,7 @@ tr.row:hover td{background:#faf9ff;cursor:pointer}
   <form class="box" id="loginForm" autocomplete="off">
     <div class="logo" style="color:var(--brand)"><b style="background:var(--brand);color:#fff">A</b> Afta Report Kit</div>
     <h1>Course 360 · Kelas 11 &amp; 12</h1>
-    <p>Insight siswa dan rekap tugas dari EduNav. Khusus guru, masuk dengan password.</p>
+    <p>Insight siswa dan rekap tugas dari EduNav. Masuk dengan password.</p>
     <input type="password" id="pw" placeholder="Password" required autofocus>
     <div class="err" id="err"></div>
     <button class="btn p" type="submit">Masuk</button>
@@ -185,13 +221,14 @@ tr.row:hover td{background:#faf9ff;cursor:pointer}
     <a class="logo" href="#/"><b>A</b><span>Afta Report Kit</span></a>
     <div class="sp"></div>
     <span class="snap" id="snap"></span>
+    <button class="refresh" data-refresh title="Ambil data terbaru dari EduNav">↻ Perbarui</button>
     <a class="out" href="/api/logout">Keluar</a>
   </div></div>
   <div class="nav"><div class="in" id="nav"></div></div>
   <main id="view"></main>
 </div>
-<div id="drawerRoot"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

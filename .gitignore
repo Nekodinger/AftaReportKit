@@ -1,0 +1,7 @@
+# readable student data never goes into git
+raw/
+shots/
+up/
+node_modules/
+.env*
+.vercel

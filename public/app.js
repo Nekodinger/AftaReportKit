@@ -255,12 +255,12 @@ function studentTable(c, compact){
     <input class="search" placeholder="Cari nama siswa" value="${esc(UI.q)}" data-q>
   </div>`;
   const th = (k,t,cls='') => `<th data-sort="${k}" class="${cls}">${t}${UI.sort&&UI.sort[0]===k?(UI.sort[1]>0?' ↑':' ↓'):''}</th>`;
-  return bar + `<div class="tw"><table><thead><tr>${th('name','Siswa')}${th('abs','Absen','num')}${th('mark','Nilai berjalan','num')}${th('report','Rapor','num')}${th('rec','Rekor','num')}${th('todo','Tugas <80','num')}${th('status','Status')}${compact?'':'<th>Catatan</th>'}</tr></thead><tbody>
+  return bar + `<div class="tw"><table><thead><tr>${th('name','Siswa')}${th('abs','Absen','num')}${th('report','Rapor','num')}${th('rec','Rekor','num')}${th('todo','Tugas <80','num')}${th('status','Status')}${compact?'':'<th>Catatan</th>'}</tr></thead><tbody>
   ${S.map(s=>`<tr class="row" data-open="${c.id}:${s.k}"><td><div class="nm">${esc(s.name)}</div><div class="sub">${esc(s.cls)} · ${esc(s.nis)}</div></td>
-    <td class="num">${absBadge(s.abs)}</td><td class="num">${fmt(s.mark.v)} ${trend(s.mark.t)}</td><td class="num">${markBadge(s.report,c.kkm)}</td><td class="num">${fmt(s.rec.v)} ${s.report!=null&&s.rec.v!=null? trend(Math.round(s.report-s.rec.v)):''}</td>
+    <td class="num">${absBadge(s.abs)}</td><td class="num">${markBadge(s.report,c.kkm)}</td><td class="num">${fmt(s.rec.v)} ${s.report!=null&&s.rec.v!=null? trend(Math.round(s.report-s.rec.v)):''}</td>
     <td class="num">${s.todo.length? `<span class="b ${s.miss.length||s.below.length?'t-red':'t-amber'}">${s.todo.length}</span>${s.miss.length?`<div class="sub">${s.miss.length} kosong</div>`:''}`:'<span class="b t-green">✓</span>'}</td>
-    <td>${statusPill(s.status)}</td>${compact?'':`<td><div class="tags">${s.notes.map(n=>`<span class="tag ${/Misses|down|below|Down/.test(n)?'r':/struggling/.test(n)?'a':''}">${esc(noteId(n))}</span>`).join('')}</div></td>`}</tr>`).join('') || '<tr><td colspan="8" class="muted">Tidak ada siswa yang cocok.</td></tr>'}
-  </tbody></table></div><div class="note">"Nilai berjalan" = nilai gradebook di EduNav dengan ▲▼ untuk 3 nilai terakhir. "Rekor" = rata-rata rapor semester sebelumnya, ▲▼ = rapor sekarang dibanding rekor. Klik baris untuk insight siswa.</div>`;
+    <td>${statusPill(s.status)}</td>${compact?'':`<td><div class="tags">${s.notes.map(n=>`<span class="tag ${/Misses|down|below|Down/.test(n)?'r':/struggling/.test(n)?'a':''}">${esc(noteId(n))}</span>`).join('')}</div></td>`}</tr>`).join('') || '<tr><td colspan="7" class="muted">Tidak ada siswa yang cocok.</td></tr>'}
+  </tbody></table></div><div class="note">"Rekor" = rata-rata rapor semester sebelumnya, ▲▼ = rapor sekarang dibanding rekor. Klik baris untuk insight siswa.</div>`;
   function pill(k,t,n,col){ return `<button class="pill ${UI.filter===k?'on':''}" data-filter="${esc(k)}">${col?`<i style="background:${col}"></i>`:''}${t} <b>${n}</b></button>`; }
 }
 function noteId(n){
@@ -343,7 +343,6 @@ function openStudent(cid, k){
   const ins = [];
   if (s.report!=null) ins.push(`Nilai rapor <b>${fmt(s.report)}</b>${s.report<c.kkm?` — <span class="dn">di bawah KKM ${c.kkm}</span>`:s.report<c.kkm+5?' — sedikit di atas KKM':''}; rata-rata kelas ${fmt(avg(c.S.map(x=>x.report)))}.`);
   if (s.rec.v!=null && s.report!=null) { const d=s.report-s.rec.v; ins.push(`Dibanding rekor semester sebelumnya (${fmt(s.rec.v)}), rapor sekarang ${Math.abs(d)<1?'stabil':d>0?`<span class="up">naik ${fmt(d)}</span>`:`<span class="dn">turun ${fmt(-d)}</span>`}.`); }
-  if (s.mark.t) ins.push(`Tiga nilai terakhir ${s.mark.t>0?`<span class="up">naik ${s.mark.t} poin</span>`:`<span class="dn">turun ${-s.mark.t} poin</span>`} dibanding nilai-nilai sebelumnya.`);
   if (s.abs.pct!=null) ins.push(`Absen di course ini <b>${s.abs.pct}%</b> (${s.abs.n} dari ${s.abs.of} pertemuan)${s.abs.pct>=10?' — termasuk kronis':''}.`);
   if (s.edu.late) ins.push(`${s.edu.late} tugas online dikumpulkan terlambat.`);
   if (best.length) ins.push(`Terkuat: ${best.map(t=>esc(t.a.short)+' ('+Math.round(t.v)+')').join(', ')}.`);
